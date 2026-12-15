@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Consent to participate in research</title>
+<style>
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1d1d1f; background: #fafafa; margin: 0; }
+  main { max-width: 720px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+  h1 { font-size: 1.7rem; margin: 0 0 1rem; }
+  .notice { padding: .9rem 1.1rem; border-radius: 8px; border: 1px solid; margin: 1.2rem 0; }
+  .info { border-color: #8aa8e6; background: #eef3fd; }
+  .success { border-color: #6fbf87; background: #eefaf1; }
+  details { border: 1px solid #ddd; border-radius: 8px; padding: .6rem 1rem; margin: .6rem 0; background: #fff; }
+  summary { font-weight: 600; cursor: pointer; }
+  form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+  label { display: flex; flex-direction: column; gap: .3rem; font-weight: 500; }
+  label.check { flex-direction: row; align-items: flex-start; gap: .6rem; font-weight: 400; }
+  label.check input { margin-top: .35rem; }
+  input[type=text], input[type=email], input[type=date] { padding: .5rem .65rem; border: 1px solid #bbb; border-radius: 6px; font: inherit; background: #fff; }
+  fieldset { border: 1px solid #ddd; border-radius: 6px; display: flex; flex-direction: column; gap: .4rem; }
+  small { color: #666; font-weight: 400; }
+  .warn { color: #b3261e; }
+  button, a.button { align-self: flex-start; padding: .55rem 1.2rem; border: 0; border-radius: 6px; background: #2f5fd0; color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .secondary { background: #e4e4e7 !important; color: #1d1d1f !important; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1>Consent to participate in research</h1>
+
+<div class="notice info">
+  <strong>This is an online consent form.</strong> Read the text below, fill in your details, tick the box and type
+  your full name as your signature. Pressing <em>Sign and download PDF</em> has the same meaning as signing a paper form.
+  You then get a PDF copy to keep. <strong>Please email the PDF to Jason</strong> (reply to his email with the PDF attached).
+  That email is the record of your consent. Nothing you type here is sent to any server. You can come back to this
+  same link later on this device to see your consent and download the PDF again.
+</div>
+
+<p><strong>Name of the research:</strong> <span class="rn"></span></p>
+<p><strong>Researcher:</strong> <span class="rr"></span></p>
+
+<details>
+  <summary>Information sheet</summary>
+  <p><strong>What the research is about.</strong> This master's thesis studies how existing campus buildings at Aalto can be repurposed for the creative sector: who decides on space use, how such spaces are run and financed, and what young creatives need from them.</p>
+  <p><strong>What participation means.</strong> One semi-structured interview of about 45 to 60 minutes, in Finnish or English, in person or online. With your permission it is audio recorded and transcribed. You choose how you are quoted: by name and role, by role only, or fully anonymously. You can skip any question, pause, or stop at any time.</p>
+  <p><strong>How the material is used.</strong> Only for this master's thesis and related presentations. The finished thesis is public. Quotes follow the choice you make below.</p>
+  <p><strong>Voluntary.</strong> You can withdraw at any time without giving a reason, by emailing the researcher.</p>
+</details>
+<details>
+  <summary>Privacy notice</summary>
+  <p><strong>Controller:</strong> the researcher, Jason Rajah Selvarajan (master's thesis, Aalto University).</p>
+  <p><strong>Purpose and legal basis:</strong> carrying out this master's thesis; the legal basis is your consent (GDPR Article 6(1)(a)).</p>
+  <p><strong>Data collected:</strong> your name, email, role and organisation, the interview recording and transcript, and your consent record (the signed PDF and the email it was sent with).</p>
+  <p><strong>Where it is kept:</strong> on the researcher's Aalto University accounts (Aalto email and Aalto OneDrive), approved by Aalto for personal data. This page does not store or send any data; your answers stay in your own browser until you email the PDF.</p>
+  <p><strong>Who can see it:</strong> the researcher and, if needed, the thesis supervisor and advisor. Data is not transferred outside the EU/EEA by the researcher.</p>
+  <p><strong>Retention:</strong> recordings and transcripts are deleted when the thesis has been approved. The consent record is kept as long as the thesis material is kept.</p>
+  <p><strong>Your rights:</strong> you can ask to see, correct or delete your data, and withdraw consent at any time, by emailing the researcher. Withdrawal does not affect processing done before it. You can also contact Aalto's data protection officer (dpo@aalto.fi) or complain to the Finnish Data Protection Ombudsman (tietosuoja.fi).</p>
+</details>
+
+<p class="p1"></p>
+<p class="p2"></p>
+
+<div id="done" class="notice success" hidden>
+  <strong id="d-title"></strong>
+  <p id="d-meta"></p>
+  <p id="d-choices"></p>
+  <p><strong>Next step:</strong> email the PDF to Jason (reply to his email with the PDF attached).</p>
+  <div class="actions">
+    <button type="button" id="dl">Download PDF</button>
+    <a class="button secondary" id="mail" hidden>Open email to Jason</a>
+    <button type="button" class="secondary" id="reset">Change my answers</button>
+  </div>
+</div>
+
+<form id="f">
+  <label>Full name <input id="name" type="text" autocomplete="name" required maxlength="200"></label>
+  <label>Email <input id="email" type="email" autocomplete="email" required maxlength="320">
+    <small>Use the address you will send the PDF from.</small></label>
+  <label>Role and organisation (optional) <input id="org" type="text" maxlength="200"></label>
+  <label>Interview date (optional) <input id="idate" type="date"></label>
+  <fieldset>
+    <legend>How may your words be quoted in the thesis?</legend>
+    <label class="check"><input type="radio" name="attr" value="named" required> <span>My name and role may be shown with quotes</span></label>
+    <label class="check"><input type="radio" name="attr" value="role"> <span>Only my role or organisation may be shown, not my name</span></label>
+    <label class="check"><input type="radio" name="attr" value="anonymous"> <span>Quotes must be fully anonymous</span></label>
+  </fieldset>
+  <label class="check"><input id="rec" type="checkbox"> <span class="recs"></span></label>
+  <label class="check"><input id="ok" type="checkbox" required> <strong class="cs"></strong></label>
+  <label>Signature: type your full name <input id="sig" type="text" required maxlength="200">
+    <small id="sighint">Typing your name here is your electronic signature.</small></label>
+  <button type="submit" id="sign" disabled>Sign and download PDF</button>
+  <small>Consent text version <span class="ver"></span></small>
+</form>
+</main>
+
+<script src="jspdf.umd.min.js"></script>
+<script>
+// Bump VERSION whenever any consent wording changes.
+const VERSION = "2026-12-15-v3";
+const RESEARCHER_EMAIL = ""; // TODO: set to show the "Open email to Jason" button.
+const RESEARCH = "Sustainable Adaptive Reuse and Building Circularity in Aalto University Campus to Boost the Creative Sector";
+const RESEARCHER = "Jason Rajah Selvarajan, Master's Programme in Creative Sustainability, Aalto University";
+const P1 = "I understand that participation in the research is voluntary and that I may at any time, without giving a reason, withdraw or discontinue my participation. This will not result in any negative consequences for me. Research materials collected from me up until the point of withdrawal or discontinuation may still be used in the research, but I have the rights related to the processing of personal data as stated in the privacy notice.";
+const P2 = "I confirm that I have received the information sheet for participants and the privacy notice, and I have had the opportunity to ask the researchers clarifying questions. I have thus received sufficient information about the content of the research, its process, and what participation means for me. I have also understood how and on what legal basis my personal data will be processed and what my rights are regarding the processing of personal data.";
+const CS = "I give my consent to participate in the research.";
+const RECS = "I agree that the interview is audio recorded and transcribed for the purposes of this thesis.";
+const ATTR = { named: "My name and role may be shown with quotes", role: "Only my role or organisation may be shown, not my name", anonymous: "Quotes must be fully anonymous" };
+const KEY = "thesis-consent-" + VERSION;
+
+const $ = (s) => document.querySelector(s);
+$(".rn").textContent = RESEARCH; $(".rr").textContent = RESEARCHER;
+$(".p1").textContent = P1; $(".p2").textContent = P2;
+$(".cs").textContent = CS; $(".recs").textContent = RECS; $(".ver").textContent = VERSION;
+
+let saved = null;
+try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
+
+const attrVal = () => (document.querySelector('input[name=attr]:checked') || {}).value || "";
+function validate() {
+  const n = $("#name").value.trim(), s = $("#sig").value.trim();
+  const match = s.toLowerCase() === n.toLowerCase();
+  $("#sighint").textContent = s && !match ? "Must match the full name above." : "Typing your name here is your electronic signature.";
+  $("#sighint").className = s && !match ? "warn" : "";
+  $("#sign").disabled = !($("#ok").checked && n && /.+@.+\..+/.test($("#email").value.trim()) && attrVal() && s && match);
+}
+$("#f").addEventListener("input", validate); $("#f").addEventListener("change", validate);
+
+function content(r) {
+  return [`Research: ${RESEARCH}`, `Researcher: ${RESEARCHER}`, P1, P2, `[x] ${CS}`, `[${r.recording ? "x" : " "}] ${RECS}`,
+    `Use of quotes: ${ATTR[r.attribution]}`, `Name: ${r.fullName}`, `Email: ${r.email}`, `Role / organisation: ${r.organisation || "-"}`,
+    `Interview date: ${r.interviewDate || "-"}`, `Electronic signature (typed name): ${r.signature}`, `Signed at: ${r.signedAt}`, `Consent text version: ${r.version}`].join("\n\n");
+}
+async function fingerprint(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].slice(0, 6).map((x) => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+function pdf(r) {
+  const doc = new jspdf.jsPDF({ unit: "mm", format: "a4" });
+  let y = 22;
+  const w = (t, o = {}) => {
+    const size = o.size || 10.5; doc.setFont("helvetica", o.bold ? "bold" : "normal"); doc.setFontSize(size);
+    const lines = doc.splitTextToSize(t, 170), h = lines.length * size * 0.42;
+    if (y + h > 280) { doc.addPage(); y = 22; }
+    doc.text(lines, 20, y); y += h + (o.gap ?? 4);
+  };
+  w("Consent to participate in research", { size: 16, bold: true, gap: 6 });
+  w(`Research: ${RESEARCH}`, { bold: true, gap: 2 }); w(`Researcher: ${RESEARCHER}`, { gap: 6 });
+  w(P1); w(P2, { gap: 6 });
+  w(`[x]  ${CS}`, { bold: true, gap: 2 }); w(`[${r.recording ? "x" : "  "}]  ${RECS}`, { gap: 2 });
+  w(`Use of quotes: ${ATTR[r.attribution]}`, { gap: 8 });
+  w("Participant", { size: 12, bold: true, gap: 3 });
+  w(`Name: ${r.fullName}`, { gap: 1.5 }); w(`Email: ${r.email}`, { gap: 1.5 });
+  w(`Role / organisation: ${r.organisation || "-"}`, { gap: 1.5 }); w(`Interview date: ${r.interviewDate || "-"}`, { gap: 6 });
+  w(`Electronic signature: ${r.signature}`, { bold: true, gap: 1.5 });
+  w(`Signed: ${new Date(r.signedAt).toLocaleString("en-GB", { timeZone: "Europe/Helsinki" })} (Helsinki time) · ${r.signedAt}`, { gap: 1.5 });
+  w(`Consent text version: ${r.version} · Reference code: ${r.reference}`, { gap: 8 });
+  w("The participant signed this form electronically by ticking the consent box and typing their full name, which has the same meaning as a handwritten signature. The signed copy is sent to the researcher by email from the participant's own email address. Consent can be withdrawn at any time by emailing the researcher.", { size: 9 });
+  const safe = r.fullName.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "participant";
+  doc.save(`Consent-${safe}-${r.signedAt.slice(0, 10)}.pdf`);
+}
+
+function render() {
+  $("#done").hidden = !saved; $("#f").hidden = !!saved;
+  if (!saved) return;
+  $("#d-title").textContent = `Signed by ${saved.fullName}`;
+  $("#d-meta").textContent = `${new Date(saved.signedAt).toLocaleString("en-GB")} · version ${saved.version} · reference code ${saved.reference}`;
+  $("#d-choices").textContent = `Recording: ${saved.recording ? "agreed" : "not agreed"} · Quotes: ${ATTR[saved.attribution]}`;
+  if (RESEARCHER_EMAIL) {
+    const subj = `Consent – ${saved.fullName} – ${saved.reference}`;
+    const body = `Hi Jason,\n\nI have signed the online consent form for your thesis research (version ${saved.version}, reference ${saved.reference}, signed ${saved.signedAt}). The signed PDF is attached.\n\nBest regards,\n${saved.fullName}`;
+    $("#mail").href = `mailto:${RESEARCHER_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    $("#mail").hidden = false;
+  }
+}
+
+$("#f").addEventListener("submit", async (e) => {
+  e.preventDefault(); validate(); if ($("#sign").disabled) return;
+  const base = { fullName: $("#name").value.trim(), email: $("#email").value.trim(), organisation: $("#org").value.trim(),
+    interviewDate: $("#idate").value, recording: $("#rec").checked, attribution: attrVal(), signature: $("#sig").value.trim(),
+    signedAt: new Date().toISOString(), version: VERSION };
+  saved = { ...base, reference: await fingerprint(content(base)) };
+  try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
+  render(); pdf(saved);
+});
+$("#dl").addEventListener("click", () => saved && pdf(saved));
+$("#reset").addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch {} saved = null; render(); });
+render();
+</script>
+</body>
+</html>
