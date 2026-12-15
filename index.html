@@ -25,6 +25,9 @@
   button, a.button { align-self: flex-start; padding: .55rem 1.2rem; border: 0; border-radius: 6px; background: #2f5fd0; color: #fff; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
   button:disabled { opacity: .45; cursor: not-allowed; }
   .secondary { background: #e4e4e7 !important; color: #1d1d1f !important; }
+  footer { border-top: 1px solid #ddd; margin-top: 3rem; padding-top: 1rem; font-size: .9rem; color: #444; }
+  footer h2 { font-size: 1rem; margin: 0 0 .4rem; }
+  .removebox { margin-top: 1rem; padding-top: .8rem; border-top: 1px dashed #9cc9a9; }
   .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
   [hidden] { display: none !important; }
   .langbar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #ddd; }
@@ -48,7 +51,7 @@
 <p><strong data-t="rnL"></strong> <span data-t="rn"></span></p>
 <p><strong data-t="rrL"></strong> <span data-t="rr"></span></p>
 <details><summary data-t="infoT"></summary><div data-h="info"></div></details>
-<details><summary data-t="privT"></summary><div data-h="priv"></div></details>
+<details id="privacy"><summary data-t="privT"></summary><div data-h="priv"></div></details>
 <details open><summary data-t="contactT"></summary><div id="contact"></div></details>
 <p data-t="p1"></p>
 <p data-t="p2"></p>
@@ -62,6 +65,11 @@
     <button type="button" id="dl" data-t="dl"></button>
     <a class="button secondary" id="mail" hidden data-t="mailBtn"></a>
     <button type="button" class="secondary" id="reset" data-t="reset"></button>
+  </div>
+  <div class="removebox">
+    <button type="button" class="secondary" id="remove" data-t="removeBtn"></button>
+    <p><small data-t="removeHelp"></small></p>
+    <p id="removed" hidden><small data-t="removedMsg"></small></p>
   </div>
 </div>
 
@@ -84,17 +92,26 @@
   <button type="submit" id="sign" disabled data-t="signBtn"></button>
   <small><span data-t="verL"></span> <span id="ver"></span></small>
 </form>
+<footer>
+  <h2 data-t="footT"></h2>
+  <p data-h="foot"></p>
+</footer>
 </main>
 
 <script src="jspdf.umd.min.js"></script>
 <script>
 // Bump VERSION whenever any consent wording changes (either language).
-const VERSION = "2026-12-15-v4";
+const VERSION = "2026-12-15-v5";
 const RESEARCHER_EMAIL = "jason.selvarajan@aalto.fi";
 const CONTACT_LINES = ["Jason Selvarajan", "Space 21 Co-ordinator", "Jason.selvarajan@aalto.fi", "+358 50 570 8552 · +358 40 216 3939", "Space 21, Aalto University", "Vuorimiehentie 2 A, 02150 Espoo, Finland", "Instagram: @aaltospace21"];
 const CONTACT_HTML = '<p><strong>Jason Selvarajan</strong><br>Space 21 Co-ordinator<br><a href="mailto:Jason.selvarajan@aalto.fi">Jason.selvarajan@aalto.fi</a><br><a href="tel:+358505708552">+358 50 570 8552</a> · <a href="tel:+358402163939">+358 40 216 3939</a><br>Space 21, Aalto University<br>Vuorimiehentie 2 A, 02150 Espoo, Finland<br><a href="https://www.instagram.com/aaltospace21/" target="_blank" rel="noopener">@aaltospace21</a></p>';
 const T = {
 en: {
+  removeBtn: "Remove from this device",
+  removeHelp: "Your signed consent is saved only in this browser, so this link can show it again and let you re-download the PDF. \"Remove from this device\" deletes that saved copy from this browser. Do this on a shared or public computer once you have downloaded and emailed the PDF. It does not withdraw your consent and does not delete the copy you sent to Jason; to withdraw, email him.",
+  removedMsg: "Removed. Nothing from this form is stored in this browser any more.",
+  footT: "Privacy",
+  foot: "This page does not use cookies, analytics or tracking, and it does not send what you type to any server. Your answers stay in this browser until you email the PDF to the researcher. The page is hosted on GitHub Pages (GitHub Inc., USA). Like any web host, GitHub may record technical data such as your IP address when the page loads, for security and to run the service; the researcher has no access to these logs. Read the full <a href=\"#privacy\">privacy notice</a> or contact <a href=\"mailto:Jason.selvarajan@aalto.fi\">Jason.selvarajan@aalto.fi</a>.",
   contactT: "Contact", pdfContact: "Researcher contact",
   pick: "Choose your language:", title: "Consent to participate in research",
   intro: "<strong>This is an online consent form.</strong> Read the text below, fill in your details, tick the box and type your full name as your signature. Pressing <em>Sign and download PDF</em> has the same meaning as signing a paper form. You then get a PDF copy to keep. <strong>Please email the PDF to Jason</strong> (reply to his email with the PDF attached). That email is the record of your consent. Nothing you type here is sent to any server. You can come back to this same link later on this device to see your consent and download the PDF again.",
@@ -103,7 +120,7 @@ en: {
   infoT: "Information sheet",
   info: "<p><strong>What the research is about.</strong> This master's thesis studies how existing campus buildings at Aalto can be repurposed for the creative sector: who decides on space use, how such spaces are run and financed, and what young creatives need from them.</p><p><strong>What participation means.</strong> One semi-structured interview of about 45 to 60 minutes, in Finnish or English, in person or online. With your permission it is audio recorded and transcribed. You choose how you are quoted: by name and role, by role only, or fully anonymously. You can skip any question, pause, or stop at any time.</p><p><strong>How the material is used.</strong> Only for this master's thesis and related presentations. The finished thesis is public. Quotes follow the choice you make below.</p><p><strong>Voluntary.</strong> You can withdraw at any time without giving a reason, by emailing the researcher.</p>",
   privT: "Privacy notice",
-  priv: "<p><strong>Controller:</strong> the researcher, Jason Rajah Selvarajan (master's thesis, Aalto University).</p><p><strong>Purpose and legal basis:</strong> carrying out this master's thesis; the legal basis is your consent (GDPR Article 6(1)(a)).</p><p><strong>Data collected:</strong> your name, email, role and organisation, the interview recording and transcript, and your consent record (the signed PDF and the email it was sent with).</p><p><strong>Where it is kept:</strong> on the researcher's Aalto University accounts (Aalto email and Aalto OneDrive), approved by Aalto for personal data. This page does not store or send any data; your answers stay in your own browser until you email the PDF.</p><p><strong>Who can see it:</strong> the researcher and, if needed, the thesis supervisor and advisor. Data is not transferred outside the EU/EEA by the researcher.</p><p><strong>Retention:</strong> recordings and transcripts are deleted when the thesis has been approved. The consent record is kept as long as the thesis material is kept.</p><p><strong>Your rights:</strong> you can ask to see, correct or delete your data, and withdraw consent at any time, by emailing the researcher. Withdrawal does not affect processing done before it. You can also contact Aalto's data protection officer (dpo@aalto.fi) or complain to the Finnish Data Protection Ombudsman (tietosuoja.fi).</p>",
+  priv: "<p><strong>Controller:</strong> the researcher, Jason Rajah Selvarajan (master's thesis, Aalto University).</p><p><strong>Purpose and legal basis:</strong> carrying out this master's thesis; the legal basis is your consent (GDPR Article 6(1)(a)).</p><p><strong>Data collected:</strong> your name, email, role and organisation, the interview recording and transcript, and your consent record (the signed PDF and the email it was sent with).</p><p><strong>Where it is kept:</strong> on the researcher's Aalto University accounts (Aalto email and Aalto OneDrive), approved by Aalto for personal data. This page does not store or send any data; your answers stay in your own browser until you email the PDF. The page is hosted on GitHub Pages (GitHub Inc., USA), which may log technical data such as IP addresses; the researcher has no access to these logs.</p><p><strong>Who can see it:</strong> the researcher and, if needed, the thesis supervisor and advisor. Data is not transferred outside the EU/EEA by the researcher.</p><p><strong>Retention:</strong> recordings and transcripts are deleted when the thesis has been approved. The consent record is kept as long as the thesis material is kept.</p><p><strong>Your rights:</strong> you can ask to see, correct or delete your data, and withdraw consent at any time, by emailing the researcher. Withdrawal does not affect processing done before it. You can also contact Aalto's data protection officer (dpo@aalto.fi) or complain to the Finnish Data Protection Ombudsman (tietosuoja.fi).</p>",
   p1: "I understand that participation in the research is voluntary and that I may at any time, without giving a reason, withdraw or discontinue my participation. This will not result in any negative consequences for me. Research materials collected from me up until the point of withdrawal or discontinuation may still be used in the research, but I have the rights related to the processing of personal data as stated in the privacy notice.",
   p2: "I confirm that I have received the information sheet for participants and the privacy notice, and I have had the opportunity to ask the researchers clarifying questions. I have thus received sufficient information about the content of the research, its process, and what participation means for me. I have also understood how and on what legal basis my personal data will be processed and what my rights are regarding the processing of personal data.",
   cs: "I give my consent to participate in the research.",
@@ -120,6 +137,11 @@ en: {
   file: "Consent", mailSubj: "Consent", mailBody: (r) => `Hi Jason,\n\nI have signed the online consent form for your thesis research (version ${r.version}, reference ${r.reference}, signed ${r.signedAt}). The signed PDF is attached.\n\nBest regards,\n${r.fullName}`, locale: "en-GB"
 },
 fi: {
+  removeBtn: "Poista tältä laitteelta",
+  removeHelp: "Allekirjoittamasi suostumus on tallennettu vain tähän selaimeen, jotta tämä linkki voi näyttää sen uudelleen ja voit ladata PDF:n uudelleen. \"Poista tältä laitteelta\" poistaa tallennetun kopion tästä selaimesta. Tee näin yhteiskäyttöisellä tai julkisella tietokoneella, kun olet ladannut ja lähettänyt PDF:n. Tämä ei peru suostumustasi eikä poista Jasonille lähettämääsi kopiota; jos haluat perua suostumuksen, lähetä hänelle sähköpostia.",
+  removedMsg: "Poistettu. Tästä lomakkeesta ei ole enää mitään tallennettuna tähän selaimeen.",
+  footT: "Tietosuoja",
+  foot: "Tämä sivu ei käytä evästeitä, analytiikkaa eikä seurantaa, eikä se lähetä kirjoittamiasi tietoja millekään palvelimelle. Vastauksesi pysyvät tässä selaimessa, kunnes lähetät PDF:n tutkijalle sähköpostilla. Sivua ylläpitää GitHub Pages (GitHub Inc., Yhdysvallat). Kuten mikä tahansa verkkopalvelin, GitHub voi tallentaa teknisiä tietoja, kuten IP-osoitteesi, sivun latautuessa tietoturvaa ja palvelun ylläpitoa varten; tutkijalla ei ole pääsyä näihin lokeihin. Lue koko <a href=\"#privacy\">tietosuojaseloste</a> tai ota yhteyttä: <a href=\"mailto:Jason.selvarajan@aalto.fi\">Jason.selvarajan@aalto.fi</a>.",
   contactT: "Yhteystiedot", pdfContact: "Tutkijan yhteystiedot",
   pick: "Valitse kieli:", title: "Suostumus tutkimukseen osallistumisesta",
   intro: "<strong>Tämä on sähköinen suostumuslomake.</strong> Lue alla oleva teksti, täytä tietosi, rastita ruutu ja kirjoita koko nimesi allekirjoitukseksi. <em>Allekirjoita ja lataa PDF</em> -painikkeen painaminen vastaa paperilomakkeen allekirjoittamista. Saat PDF-kopion itsellesi. <strong>Lähetä PDF Jasonille sähköpostilla</strong> (vastaa hänen viestiinsä ja liitä PDF mukaan). Tämä sähköposti on suostumuksesi tallenne. Mitään kirjoittamaasi ei lähetetä palvelimelle. Voit palata samaan linkkiin myöhemmin samalla laitteella, nähdä suostumuksesi ja ladata PDF:n uudelleen.",
@@ -128,7 +150,7 @@ fi: {
   infoT: "Tiedote tutkittaville",
   info: "<p><strong>Mitä tutkimus käsittelee.</strong> Tämä maisterin opinnäytetyö tarkastelee, miten Aallon kampuksen olemassa olevia rakennuksia voidaan ottaa uuteen käyttöön luovalle alalle: kuka päättää tilojen käytöstä, miten tiloja hallinnoidaan ja rahoitetaan ja mitä nuoret luovan alan toimijat niiltä tarvitsevat.</p><p><strong>Mitä osallistuminen tarkoittaa.</strong> Yksi noin 45–60 minuutin puolistrukturoitu haastattelu suomeksi tai englanniksi, paikan päällä tai etänä. Luvallasi haastattelu äänitetään ja litteroidaan. Voit valita, miten sinua lainataan: nimellä ja roolilla, pelkällä roolilla tai täysin anonyymisti. Voit jättää vastaamatta kysymyksiin, pitää tauon tai lopettaa milloin tahansa.</p><p><strong>Miten aineistoa käytetään.</strong> Vain tähän opinnäytetyöhön ja siihen liittyviin esityksiin. Valmis työ on julkinen. Lainaukset noudattavat alla tekemääsi valintaa.</p><p><strong>Vapaaehtoisuus.</strong> Voit vetäytyä milloin tahansa syytä ilmoittamatta lähettämällä sähköpostia tutkijalle.</p>",
   privT: "Tietosuojaseloste",
-  priv: "<p><strong>Rekisterinpitäjä:</strong> tutkija Jason Rajah Selvarajan (opinnäytetyö, Aalto-yliopisto).</p><p><strong>Käsittelyn tarkoitus ja oikeusperuste:</strong> tämän opinnäytetyön tekeminen; oikeusperuste on suostumuksesi (EU:n tietosuoja-asetus, 6 artiklan 1 kohdan a alakohta).</p><p><strong>Kerättävät tiedot:</strong> nimesi, sähköpostiosoitteesi, roolisi ja organisaatiosi, haastattelun äänite ja litterointi sekä suostumustallenne (allekirjoitettu PDF ja sähköposti, jolla se lähetettiin).</p><p><strong>Säilytyspaikka:</strong> tutkijan Aalto-yliopiston tileillä (Aalto-sähköposti ja Aalto OneDrive), jotka Aalto on hyväksynyt henkilötietojen käsittelyyn. Tämä sivu ei tallenna eikä lähetä tietoja; vastauksesi pysyvät omassa selaimessasi, kunnes lähetät PDF:n sähköpostilla.</p><p><strong>Kuka näkee tiedot:</strong> tutkija sekä tarvittaessa työn valvoja ja ohjaaja. Tutkija ei siirrä tietoja EU:n/ETA:n ulkopuolelle.</p><p><strong>Säilytysaika:</strong> äänitteet ja litteroinnit poistetaan, kun opinnäytetyö on hyväksytty. Suostumustallennetta säilytetään yhtä kauan kuin työn aineistoa.</p><p><strong>Oikeutesi:</strong> voit pyytää nähdä, korjata tai poistaa tietosi ja perua suostumuksesi milloin tahansa lähettämällä sähköpostia tutkijalle. Peruminen ei vaikuta sitä ennen tehtyyn käsittelyyn. Voit myös ottaa yhteyttä Aallon tietosuojavastaavaan (dpo@aalto.fi) tai tehdä valituksen tietosuojavaltuutetulle (tietosuoja.fi).</p>",
+  priv: "<p><strong>Rekisterinpitäjä:</strong> tutkija Jason Rajah Selvarajan (opinnäytetyö, Aalto-yliopisto).</p><p><strong>Käsittelyn tarkoitus ja oikeusperuste:</strong> tämän opinnäytetyön tekeminen; oikeusperuste on suostumuksesi (EU:n tietosuoja-asetus, 6 artiklan 1 kohdan a alakohta).</p><p><strong>Kerättävät tiedot:</strong> nimesi, sähköpostiosoitteesi, roolisi ja organisaatiosi, haastattelun äänite ja litterointi sekä suostumustallenne (allekirjoitettu PDF ja sähköposti, jolla se lähetettiin).</p><p><strong>Säilytyspaikka:</strong> tutkijan Aalto-yliopiston tileillä (Aalto-sähköposti ja Aalto OneDrive), jotka Aalto on hyväksynyt henkilötietojen käsittelyyn. Tämä sivu ei tallenna eikä lähetä tietoja; vastauksesi pysyvät omassa selaimessasi, kunnes lähetät PDF:n sähköpostilla. Sivua ylläpitää GitHub Pages (GitHub Inc., Yhdysvallat), joka voi tallentaa teknisiä tietoja, kuten IP-osoitteita; tutkijalla ei ole pääsyä näihin lokeihin.</p><p><strong>Kuka näkee tiedot:</strong> tutkija sekä tarvittaessa työn valvoja ja ohjaaja. Tutkija ei siirrä tietoja EU:n/ETA:n ulkopuolelle.</p><p><strong>Säilytysaika:</strong> äänitteet ja litteroinnit poistetaan, kun opinnäytetyö on hyväksytty. Suostumustallennetta säilytetään yhtä kauan kuin työn aineistoa.</p><p><strong>Oikeutesi:</strong> voit pyytää nähdä, korjata tai poistaa tietosi ja perua suostumuksesi milloin tahansa lähettämällä sähköpostia tutkijalle. Peruminen ei vaikuta sitä ennen tehtyyn käsittelyyn. Voit myös ottaa yhteyttä Aallon tietosuojavastaavaan (dpo@aalto.fi) tai tehdä valituksen tietosuojavaltuutetulle (tietosuoja.fi).</p>",
   p1: "Ymmärrän, että tutkimukseen osallistuminen on vapaaehtoista ja että voin milloin tahansa syytä ilmoittamatta vetäytyä tutkimuksesta tai keskeyttää osallistumiseni. Tästä ei aiheudu minulle kielteisiä seurauksia. Minusta vetäytymiseen tai keskeyttämiseen mennessä kerättyä tutkimusaineistoa voidaan edelleen käyttää tutkimuksessa, mutta minulla on tietosuojaselosteessa kuvatut henkilötietojen käsittelyyn liittyvät oikeudet.",
   p2: "Vahvistan, että olen saanut tutkittaville tarkoitetun tiedotteen ja tietosuojaselosteen ja että minulla on ollut mahdollisuus esittää tutkijoille tarkentavia kysymyksiä. Olen siten saanut riittävästi tietoa tutkimuksen sisällöstä, sen kulusta ja siitä, mitä osallistuminen merkitsee minulle. Olen myös ymmärtänyt, miten ja millä oikeusperusteella henkilötietojani käsitellään ja mitkä ovat oikeuteni henkilötietojeni käsittelyssä.",
   cs: "Annan suostumukseni osallistua tutkimukseen.",
@@ -225,7 +247,7 @@ function render() {
 }
 
 $("#f").addEventListener("submit", async (e) => {
-  e.preventDefault(); validate(); if ($("#sign").disabled) return;
+  e.preventDefault(); validate(); if ($("#sign").disabled) return; $("#removed").hidden = true;
   const base = { fullName: $("#name").value.trim(), email: $("#email").value.trim(), organisation: $("#org").value.trim(),
     interviewDate: $("#idate").value, recording: $("#rec").checked, attribution: attrVal(), signature: $("#sig").value.trim(),
     signedAt: new Date().toISOString(), version: VERSION, lang };
@@ -234,6 +256,12 @@ $("#f").addEventListener("submit", async (e) => {
   render(); pdf(saved);
 });
 $("#dl").addEventListener("click", () => saved && pdf(saved));
+$("#remove").addEventListener("click", () => {
+  try { localStorage.removeItem(KEY); localStorage.removeItem("thesis-consent-lang"); } catch {}
+  saved = null; render(); $("#removed").hidden = false;
+  document.querySelector("footer").insertAdjacentElement("beforebegin", $("#removed"));
+});
+document.addEventListener("click", (e) => { const a = e.target.closest('a[href="#privacy"]'); if (a) $("#privacy").open = true; });
 $("#reset").addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch {} saved = null; render(); });
 setLang(lang);
 </script>
