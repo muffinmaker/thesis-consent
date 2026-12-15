@@ -27,154 +27,192 @@
   .secondary { background: #e4e4e7 !important; color: #1d1d1f !important; }
   .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
   [hidden] { display: none !important; }
+  .langbar { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid #ddd; }
+  .langbar .in { max-width: 720px; margin: 0 auto; padding: .5rem 1.2rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+  .langbar .lbl { color: #555; font-size: .92rem; margin-right: .3rem; }
+  .tab { background: #f1f1f3 !important; color: #1d1d1f !important; border: 1px solid #ccc !important; padding: .35rem .9rem !important; font-weight: 500 !important; }
+  .tab[aria-selected=true] { background: #2f5fd0 !important; color: #fff !important; border-color: #2f5fd0 !important; }
 </style>
 </head>
 <body>
+<nav class="langbar" aria-label="Language">
+  <div class="in" role="tablist">
+    <span class="lbl" data-t="pick">Choose your language / Valitse kieli:</span>
+    <button type="button" class="tab" role="tab" data-lang="en">English</button>
+    <button type="button" class="tab" role="tab" data-lang="fi">Suomi</button>
+  </div>
+</nav>
 <main>
-<h1>Consent to participate in research</h1>
-
-<div class="notice info">
-  <strong>This is an online consent form.</strong> Read the text below, fill in your details, tick the box and type
-  your full name as your signature. Pressing <em>Sign and download PDF</em> has the same meaning as signing a paper form.
-  You then get a PDF copy to keep. <strong>Please email the PDF to Jason</strong> (reply to his email with the PDF attached).
-  That email is the record of your consent. Nothing you type here is sent to any server. You can come back to this
-  same link later on this device to see your consent and download the PDF again.
-</div>
-
-<p><strong>Name of the research:</strong> <span class="rn"></span></p>
-<p><strong>Researcher:</strong> <span class="rr"></span></p>
-
-<details>
-  <summary>Information sheet</summary>
-  <p><strong>What the research is about.</strong> This master's thesis studies how existing campus buildings at Aalto can be repurposed for the creative sector: who decides on space use, how such spaces are run and financed, and what young creatives need from them.</p>
-  <p><strong>What participation means.</strong> One semi-structured interview of about 45 to 60 minutes, in Finnish or English, in person or online. With your permission it is audio recorded and transcribed. You choose how you are quoted: by name and role, by role only, or fully anonymously. You can skip any question, pause, or stop at any time.</p>
-  <p><strong>How the material is used.</strong> Only for this master's thesis and related presentations. The finished thesis is public. Quotes follow the choice you make below.</p>
-  <p><strong>Voluntary.</strong> You can withdraw at any time without giving a reason, by emailing the researcher.</p>
-</details>
-<details>
-  <summary>Privacy notice</summary>
-  <p><strong>Controller:</strong> the researcher, Jason Rajah Selvarajan (master's thesis, Aalto University).</p>
-  <p><strong>Purpose and legal basis:</strong> carrying out this master's thesis; the legal basis is your consent (GDPR Article 6(1)(a)).</p>
-  <p><strong>Data collected:</strong> your name, email, role and organisation, the interview recording and transcript, and your consent record (the signed PDF and the email it was sent with).</p>
-  <p><strong>Where it is kept:</strong> on the researcher's Aalto University accounts (Aalto email and Aalto OneDrive), approved by Aalto for personal data. This page does not store or send any data; your answers stay in your own browser until you email the PDF.</p>
-  <p><strong>Who can see it:</strong> the researcher and, if needed, the thesis supervisor and advisor. Data is not transferred outside the EU/EEA by the researcher.</p>
-  <p><strong>Retention:</strong> recordings and transcripts are deleted when the thesis has been approved. The consent record is kept as long as the thesis material is kept.</p>
-  <p><strong>Your rights:</strong> you can ask to see, correct or delete your data, and withdraw consent at any time, by emailing the researcher. Withdrawal does not affect processing done before it. You can also contact Aalto's data protection officer (dpo@aalto.fi) or complain to the Finnish Data Protection Ombudsman (tietosuoja.fi).</p>
-</details>
-
-<p class="p1"></p>
-<p class="p2"></p>
+<h1 data-t="title"></h1>
+<div class="notice info" data-h="intro"></div>
+<p><strong data-t="rnL"></strong> <span data-t="rn"></span></p>
+<p><strong data-t="rrL"></strong> <span data-t="rr"></span></p>
+<details><summary data-t="infoT"></summary><div data-h="info"></div></details>
+<details><summary data-t="privT"></summary><div data-h="priv"></div></details>
+<p data-t="p1"></p>
+<p data-t="p2"></p>
 
 <div id="done" class="notice success" hidden>
   <strong id="d-title"></strong>
   <p id="d-meta"></p>
   <p id="d-choices"></p>
-  <p><strong>Next step:</strong> email the PDF to Jason (reply to his email with the PDF attached).</p>
+  <p data-h="next"></p>
   <div class="actions">
-    <button type="button" id="dl">Download PDF</button>
-    <a class="button secondary" id="mail" hidden>Open email to Jason</a>
-    <button type="button" class="secondary" id="reset">Change my answers</button>
+    <button type="button" id="dl" data-t="dl"></button>
+    <a class="button secondary" id="mail" hidden data-t="mailBtn"></a>
+    <button type="button" class="secondary" id="reset" data-t="reset"></button>
   </div>
 </div>
 
 <form id="f">
-  <label>Full name <input id="name" type="text" autocomplete="name" required maxlength="200"></label>
-  <label>Email <input id="email" type="email" autocomplete="email" required maxlength="320">
-    <small>Use the address you will send the PDF from.</small></label>
-  <label>Role and organisation (optional) <input id="org" type="text" maxlength="200"></label>
-  <label>Interview date (optional) <input id="idate" type="date"></label>
+  <label><span data-t="name"></span> <input id="name" type="text" autocomplete="name" required maxlength="200"></label>
+  <label><span data-t="email"></span> <input id="email" type="email" autocomplete="email" required maxlength="320">
+    <small data-t="emailHint"></small></label>
+  <label><span data-t="org"></span> <input id="org" type="text" maxlength="200"></label>
+  <label><span data-t="idate"></span> <input id="idate" type="date"></label>
   <fieldset>
-    <legend>How may your words be quoted in the thesis?</legend>
-    <label class="check"><input type="radio" name="attr" value="named" required> <span>My name and role may be shown with quotes</span></label>
-    <label class="check"><input type="radio" name="attr" value="role"> <span>Only my role or organisation may be shown, not my name</span></label>
-    <label class="check"><input type="radio" name="attr" value="anonymous"> <span>Quotes must be fully anonymous</span></label>
+    <legend data-t="attrQ"></legend>
+    <label class="check"><input type="radio" name="attr" value="named" required> <span data-t="a_named"></span></label>
+    <label class="check"><input type="radio" name="attr" value="role"> <span data-t="a_role"></span></label>
+    <label class="check"><input type="radio" name="attr" value="anonymous"> <span data-t="a_anonymous"></span></label>
   </fieldset>
-  <label class="check"><input id="rec" type="checkbox"> <span class="recs"></span></label>
-  <label class="check"><input id="ok" type="checkbox" required> <strong class="cs"></strong></label>
-  <label>Signature: type your full name <input id="sig" type="text" required maxlength="200">
-    <small id="sighint">Typing your name here is your electronic signature.</small></label>
-  <button type="submit" id="sign" disabled>Sign and download PDF</button>
-  <small>Consent text version <span class="ver"></span></small>
+  <label class="check"><input id="rec" type="checkbox"> <span data-t="rec"></span></label>
+  <label class="check"><input id="ok" type="checkbox" required> <strong data-t="cs"></strong></label>
+  <label><span data-t="sig"></span> <input id="sig" type="text" required maxlength="200">
+    <small id="sighint"></small></label>
+  <button type="submit" id="sign" disabled data-t="signBtn"></button>
+  <small><span data-t="verL"></span> <span id="ver"></span></small>
 </form>
 </main>
 
 <script src="jspdf.umd.min.js"></script>
 <script>
-// Bump VERSION whenever any consent wording changes.
-const VERSION = "2026-12-15-v3";
-const RESEARCHER_EMAIL = ""; // TODO: set to show the "Open email to Jason" button.
-const RESEARCH = "Sustainable Adaptive Reuse and Building Circularity in Aalto University Campus to Boost the Creative Sector";
-const RESEARCHER = "Jason Rajah Selvarajan, Master's Programme in Creative Sustainability, Aalto University";
-const P1 = "I understand that participation in the research is voluntary and that I may at any time, without giving a reason, withdraw or discontinue my participation. This will not result in any negative consequences for me. Research materials collected from me up until the point of withdrawal or discontinuation may still be used in the research, but I have the rights related to the processing of personal data as stated in the privacy notice.";
-const P2 = "I confirm that I have received the information sheet for participants and the privacy notice, and I have had the opportunity to ask the researchers clarifying questions. I have thus received sufficient information about the content of the research, its process, and what participation means for me. I have also understood how and on what legal basis my personal data will be processed and what my rights are regarding the processing of personal data.";
-const CS = "I give my consent to participate in the research.";
-const RECS = "I agree that the interview is audio recorded and transcribed for the purposes of this thesis.";
-const ATTR = { named: "My name and role may be shown with quotes", role: "Only my role or organisation may be shown, not my name", anonymous: "Quotes must be fully anonymous" };
-const KEY = "thesis-consent-" + VERSION;
-
+// Bump VERSION whenever any consent wording changes (either language).
+const VERSION = "2026-12-15-v4";
+const RESEARCHER_EMAIL = ""; // set to show the "Open email to Jason" button.
+const T = {
+en: {
+  pick: "Choose your language:", title: "Consent to participate in research",
+  intro: "<strong>This is an online consent form.</strong> Read the text below, fill in your details, tick the box and type your full name as your signature. Pressing <em>Sign and download PDF</em> has the same meaning as signing a paper form. You then get a PDF copy to keep. <strong>Please email the PDF to Jason</strong> (reply to his email with the PDF attached). That email is the record of your consent. Nothing you type here is sent to any server. You can come back to this same link later on this device to see your consent and download the PDF again.",
+  rnL: "Name of the research:", rn: "Sustainable Adaptive Reuse and Building Circularity in Aalto University Campus to Boost the Creative Sector",
+  rrL: "Researcher:", rr: "Jason Rajah Selvarajan, Master's Programme in Creative Sustainability, Aalto University",
+  infoT: "Information sheet",
+  info: "<p><strong>What the research is about.</strong> This master's thesis studies how existing campus buildings at Aalto can be repurposed for the creative sector: who decides on space use, how such spaces are run and financed, and what young creatives need from them.</p><p><strong>What participation means.</strong> One semi-structured interview of about 45 to 60 minutes, in Finnish or English, in person or online. With your permission it is audio recorded and transcribed. You choose how you are quoted: by name and role, by role only, or fully anonymously. You can skip any question, pause, or stop at any time.</p><p><strong>How the material is used.</strong> Only for this master's thesis and related presentations. The finished thesis is public. Quotes follow the choice you make below.</p><p><strong>Voluntary.</strong> You can withdraw at any time without giving a reason, by emailing the researcher.</p>",
+  privT: "Privacy notice",
+  priv: "<p><strong>Controller:</strong> the researcher, Jason Rajah Selvarajan (master's thesis, Aalto University).</p><p><strong>Purpose and legal basis:</strong> carrying out this master's thesis; the legal basis is your consent (GDPR Article 6(1)(a)).</p><p><strong>Data collected:</strong> your name, email, role and organisation, the interview recording and transcript, and your consent record (the signed PDF and the email it was sent with).</p><p><strong>Where it is kept:</strong> on the researcher's Aalto University accounts (Aalto email and Aalto OneDrive), approved by Aalto for personal data. This page does not store or send any data; your answers stay in your own browser until you email the PDF.</p><p><strong>Who can see it:</strong> the researcher and, if needed, the thesis supervisor and advisor. Data is not transferred outside the EU/EEA by the researcher.</p><p><strong>Retention:</strong> recordings and transcripts are deleted when the thesis has been approved. The consent record is kept as long as the thesis material is kept.</p><p><strong>Your rights:</strong> you can ask to see, correct or delete your data, and withdraw consent at any time, by emailing the researcher. Withdrawal does not affect processing done before it. You can also contact Aalto's data protection officer (dpo@aalto.fi) or complain to the Finnish Data Protection Ombudsman (tietosuoja.fi).</p>",
+  p1: "I understand that participation in the research is voluntary and that I may at any time, without giving a reason, withdraw or discontinue my participation. This will not result in any negative consequences for me. Research materials collected from me up until the point of withdrawal or discontinuation may still be used in the research, but I have the rights related to the processing of personal data as stated in the privacy notice.",
+  p2: "I confirm that I have received the information sheet for participants and the privacy notice, and I have had the opportunity to ask the researchers clarifying questions. I have thus received sufficient information about the content of the research, its process, and what participation means for me. I have also understood how and on what legal basis my personal data will be processed and what my rights are regarding the processing of personal data.",
+  cs: "I give my consent to participate in the research.",
+  rec: "I agree that the interview is audio recorded and transcribed for the purposes of this thesis.",
+  attrQ: "How may your words be quoted in the thesis?", attrL: "Use of quotes",
+  a_named: "My name and role may be shown with quotes", a_role: "Only my role or organisation may be shown, not my name", a_anonymous: "Quotes must be fully anonymous",
+  name: "Full name", email: "Email", emailHint: "Use the address you will send the PDF from.", org: "Role and organisation (optional)", idate: "Interview date (optional)",
+  sig: "Signature: type your full name", sigHint: "Typing your name here is your electronic signature.", sigBad: "Must match the full name above.",
+  signBtn: "Sign and download PDF", verL: "Consent text version", dl: "Download PDF", mailBtn: "Open email to Jason", reset: "Change my answers",
+  next: "<strong>Next step:</strong> email the PDF to Jason (reply to his email with the PDF attached).",
+  signedBy: "Signed by", ref: "reference code", version: "version", recL: "Recording", yes: "agreed", no: "not agreed",
+  pdfParticipant: "Participant", pdfName: "Name", pdfEmail: "Email", pdfOrg: "Role / organisation", pdfDate: "Interview date", pdfSig: "Electronic signature", pdfSigned: "Signed", pdfHel: "Helsinki time",
+  pdfFoot: "The participant signed this form electronically by ticking the consent box and typing their full name, which has the same meaning as a handwritten signature. The signed copy is sent to the researcher by email from the participant's own email address. Consent can be withdrawn at any time by emailing the researcher.",
+  file: "Consent", mailSubj: "Consent", mailBody: (r) => `Hi Jason,\n\nI have signed the online consent form for your thesis research (version ${r.version}, reference ${r.reference}, signed ${r.signedAt}). The signed PDF is attached.\n\nBest regards,\n${r.fullName}`, locale: "en-GB"
+},
+fi: {
+  pick: "Valitse kieli:", title: "Suostumus tutkimukseen osallistumisesta",
+  intro: "<strong>Tämä on sähköinen suostumuslomake.</strong> Lue alla oleva teksti, täytä tietosi, rastita ruutu ja kirjoita koko nimesi allekirjoitukseksi. <em>Allekirjoita ja lataa PDF</em> -painikkeen painaminen vastaa paperilomakkeen allekirjoittamista. Saat PDF-kopion itsellesi. <strong>Lähetä PDF Jasonille sähköpostilla</strong> (vastaa hänen viestiinsä ja liitä PDF mukaan). Tämä sähköposti on suostumuksesi tallenne. Mitään kirjoittamaasi ei lähetetä palvelimelle. Voit palata samaan linkkiin myöhemmin samalla laitteella, nähdä suostumuksesi ja ladata PDF:n uudelleen.",
+  rnL: "Tutkimuksen nimi:", rn: "Sustainable Adaptive Reuse and Building Circularity in Aalto University Campus to Boost the Creative Sector",
+  rrL: "Tutkija:", rr: "Jason Rajah Selvarajan, Creative Sustainability -maisteriohjelma, Aalto-yliopisto",
+  infoT: "Tiedote tutkittaville",
+  info: "<p><strong>Mitä tutkimus käsittelee.</strong> Tämä maisterin opinnäytetyö tarkastelee, miten Aallon kampuksen olemassa olevia rakennuksia voidaan ottaa uuteen käyttöön luovalle alalle: kuka päättää tilojen käytöstä, miten tiloja hallinnoidaan ja rahoitetaan ja mitä nuoret luovan alan toimijat niiltä tarvitsevat.</p><p><strong>Mitä osallistuminen tarkoittaa.</strong> Yksi noin 45–60 minuutin puolistrukturoitu haastattelu suomeksi tai englanniksi, paikan päällä tai etänä. Luvallasi haastattelu äänitetään ja litteroidaan. Voit valita, miten sinua lainataan: nimellä ja roolilla, pelkällä roolilla tai täysin anonyymisti. Voit jättää vastaamatta kysymyksiin, pitää tauon tai lopettaa milloin tahansa.</p><p><strong>Miten aineistoa käytetään.</strong> Vain tähän opinnäytetyöhön ja siihen liittyviin esityksiin. Valmis työ on julkinen. Lainaukset noudattavat alla tekemääsi valintaa.</p><p><strong>Vapaaehtoisuus.</strong> Voit vetäytyä milloin tahansa syytä ilmoittamatta lähettämällä sähköpostia tutkijalle.</p>",
+  privT: "Tietosuojaseloste",
+  priv: "<p><strong>Rekisterinpitäjä:</strong> tutkija Jason Rajah Selvarajan (opinnäytetyö, Aalto-yliopisto).</p><p><strong>Käsittelyn tarkoitus ja oikeusperuste:</strong> tämän opinnäytetyön tekeminen; oikeusperuste on suostumuksesi (EU:n tietosuoja-asetus, 6 artiklan 1 kohdan a alakohta).</p><p><strong>Kerättävät tiedot:</strong> nimesi, sähköpostiosoitteesi, roolisi ja organisaatiosi, haastattelun äänite ja litterointi sekä suostumustallenne (allekirjoitettu PDF ja sähköposti, jolla se lähetettiin).</p><p><strong>Säilytyspaikka:</strong> tutkijan Aalto-yliopiston tileillä (Aalto-sähköposti ja Aalto OneDrive), jotka Aalto on hyväksynyt henkilötietojen käsittelyyn. Tämä sivu ei tallenna eikä lähetä tietoja; vastauksesi pysyvät omassa selaimessasi, kunnes lähetät PDF:n sähköpostilla.</p><p><strong>Kuka näkee tiedot:</strong> tutkija sekä tarvittaessa työn valvoja ja ohjaaja. Tutkija ei siirrä tietoja EU:n/ETA:n ulkopuolelle.</p><p><strong>Säilytysaika:</strong> äänitteet ja litteroinnit poistetaan, kun opinnäytetyö on hyväksytty. Suostumustallennetta säilytetään yhtä kauan kuin työn aineistoa.</p><p><strong>Oikeutesi:</strong> voit pyytää nähdä, korjata tai poistaa tietosi ja perua suostumuksesi milloin tahansa lähettämällä sähköpostia tutkijalle. Peruminen ei vaikuta sitä ennen tehtyyn käsittelyyn. Voit myös ottaa yhteyttä Aallon tietosuojavastaavaan (dpo@aalto.fi) tai tehdä valituksen tietosuojavaltuutetulle (tietosuoja.fi).</p>",
+  p1: "Ymmärrän, että tutkimukseen osallistuminen on vapaaehtoista ja että voin milloin tahansa syytä ilmoittamatta vetäytyä tutkimuksesta tai keskeyttää osallistumiseni. Tästä ei aiheudu minulle kielteisiä seurauksia. Minusta vetäytymiseen tai keskeyttämiseen mennessä kerättyä tutkimusaineistoa voidaan edelleen käyttää tutkimuksessa, mutta minulla on tietosuojaselosteessa kuvatut henkilötietojen käsittelyyn liittyvät oikeudet.",
+  p2: "Vahvistan, että olen saanut tutkittaville tarkoitetun tiedotteen ja tietosuojaselosteen ja että minulla on ollut mahdollisuus esittää tutkijoille tarkentavia kysymyksiä. Olen siten saanut riittävästi tietoa tutkimuksen sisällöstä, sen kulusta ja siitä, mitä osallistuminen merkitsee minulle. Olen myös ymmärtänyt, miten ja millä oikeusperusteella henkilötietojani käsitellään ja mitkä ovat oikeuteni henkilötietojeni käsittelyssä.",
+  cs: "Annan suostumukseni osallistua tutkimukseen.",
+  rec: "Hyväksyn, että haastattelu äänitetään ja litteroidaan tätä opinnäytetyötä varten.",
+  attrQ: "Miten sanomisiasi saa lainata opinnäytetyössä?", attrL: "Lainausten käyttö",
+  a_named: "Nimeni ja roolini saa mainita lainausten yhteydessä", a_role: "Vain roolini tai organisaationi saa mainita, ei nimeäni", a_anonymous: "Lainausten on oltava täysin anonyymejä",
+  name: "Koko nimi", email: "Sähköposti", emailHint: "Käytä osoitetta, josta lähetät PDF:n.", org: "Rooli ja organisaatio (valinnainen)", idate: "Haastattelupäivä (valinnainen)",
+  sig: "Allekirjoitus: kirjoita koko nimesi", sigHint: "Nimen kirjoittaminen tähän on sähköinen allekirjoituksesi.", sigBad: "Nimen on vastattava yllä olevaa koko nimeä.",
+  signBtn: "Allekirjoita ja lataa PDF", verL: "Suostumustekstin versio", dl: "Lataa PDF", mailBtn: "Avaa sähköposti Jasonille", reset: "Muuta vastauksiani",
+  next: "<strong>Seuraava vaihe:</strong> lähetä PDF Jasonille sähköpostilla (vastaa hänen viestiinsä ja liitä PDF mukaan).",
+  signedBy: "Allekirjoittanut", ref: "viitekoodi", version: "versio", recL: "Äänitys", yes: "hyväksytty", no: "ei hyväksytty",
+  pdfParticipant: "Osallistuja", pdfName: "Nimi", pdfEmail: "Sähköposti", pdfOrg: "Rooli / organisaatio", pdfDate: "Haastattelupäivä", pdfSig: "Sähköinen allekirjoitus", pdfSigned: "Allekirjoitettu", pdfHel: "Suomen aikaa",
+  pdfFoot: "Osallistuja allekirjoitti lomakkeen sähköisesti rastittamalla suostumusruudun ja kirjoittamalla koko nimensä, mikä vastaa käsin kirjoitettua allekirjoitusta. Allekirjoitettu kopio lähetetään tutkijalle osallistujan omasta sähköpostiosoitteesta. Suostumuksen voi perua milloin tahansa lähettämällä sähköpostia tutkijalle.",
+  file: "Suostumus", mailSubj: "Suostumus", mailBody: (r) => `Hei Jason,\n\nOlen allekirjoittanut sähköisen suostumuslomakkeen opinnäytetyösi tutkimukseen (versio ${r.version}, viitekoodi ${r.reference}, allekirjoitettu ${r.signedAt}). Allekirjoitettu PDF on liitteenä.\n\nTerveisin\n${r.fullName}`, locale: "fi-FI"
+}};
+const KEY = "thesis-consent";
 const $ = (s) => document.querySelector(s);
-$(".rn").textContent = RESEARCH; $(".rr").textContent = RESEARCHER;
-$(".p1").textContent = P1; $(".p2").textContent = P2;
-$(".cs").textContent = CS; $(".recs").textContent = RECS; $(".ver").textContent = VERSION;
-
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("thesis-consent-lang") || (navigator.language || "").startsWith("fi") && "fi" || "en";
+if (!T[lang]) lang = "en";
 let saved = null;
 try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
 
-const attrVal = () => (document.querySelector('input[name=attr]:checked') || {}).value || "";
+function setLang(l) {
+  lang = l; try { localStorage.setItem("thesis-consent-lang", l); } catch {}
+  const t = T[l]; document.documentElement.lang = l; document.title = t.title;
+  document.querySelectorAll("[data-t]").forEach((e) => { if (e.dataset.t !== "pick") e.textContent = t[e.dataset.t]; });
+  document.querySelectorAll("[data-h]").forEach((e) => (e.innerHTML = t[e.dataset.h]));
+  document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.lang === l));
+  $("#ver").textContent = VERSION;
+  const u = new URL(location); u.searchParams.set("lang", l); history.replaceState(null, "", u);
+  validate(); render();
+}
+document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+const attrVal = () => (document.querySelector("input[name=attr]:checked") || {}).value || "";
 function validate() {
-  const n = $("#name").value.trim(), s = $("#sig").value.trim();
-  const match = s.toLowerCase() === n.toLowerCase();
-  $("#sighint").textContent = s && !match ? "Must match the full name above." : "Typing your name here is your electronic signature.";
+  const t = T[lang], n = $("#name").value.trim(), s = $("#sig").value.trim(), match = s.toLowerCase() === n.toLowerCase();
+  $("#sighint").textContent = s && !match ? t.sigBad : t.sigHint;
   $("#sighint").className = s && !match ? "warn" : "";
   $("#sign").disabled = !($("#ok").checked && n && /.+@.+\..+/.test($("#email").value.trim()) && attrVal() && s && match);
 }
 $("#f").addEventListener("input", validate); $("#f").addEventListener("change", validate);
 
 function content(r) {
-  return [`Research: ${RESEARCH}`, `Researcher: ${RESEARCHER}`, P1, P2, `[x] ${CS}`, `[${r.recording ? "x" : " "}] ${RECS}`,
-    `Use of quotes: ${ATTR[r.attribution]}`, `Name: ${r.fullName}`, `Email: ${r.email}`, `Role / organisation: ${r.organisation || "-"}`,
-    `Interview date: ${r.interviewDate || "-"}`, `Electronic signature (typed name): ${r.signature}`, `Signed at: ${r.signedAt}`, `Consent text version: ${r.version}`].join("\n\n");
+  const t = T[r.lang];
+  return [t.rnL + " " + t.rn, t.rrL + " " + t.rr, t.p1, t.p2, `[x] ${t.cs}`, `[${r.recording ? "x" : " "}] ${t.rec}`,
+    `${t.attrL}: ${t["a_" + r.attribution]}`, `${t.pdfName}: ${r.fullName}`, `${t.pdfEmail}: ${r.email}`, `${t.pdfOrg}: ${r.organisation || "-"}`,
+    `${t.pdfDate}: ${r.interviewDate || "-"}`, `${t.pdfSig}: ${r.signature}`, `${t.pdfSigned}: ${r.signedAt}`, `${t.verL}: ${r.version} (${r.lang})`].join("\n\n");
 }
-async function fingerprint(t) {
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
-  return [...new Uint8Array(b)].slice(0, 6).map((x) => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+async function fingerprint(x) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(x));
+  return [...new Uint8Array(b)].slice(0, 6).map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
 function pdf(r) {
-  const doc = new jspdf.jsPDF({ unit: "mm", format: "a4" });
+  const t = T[r.lang], doc = new jspdf.jsPDF({ unit: "mm", format: "a4" });
   let y = 22;
-  const w = (t, o = {}) => {
+  const w = (s, o = {}) => {
     const size = o.size || 10.5; doc.setFont("helvetica", o.bold ? "bold" : "normal"); doc.setFontSize(size);
-    const lines = doc.splitTextToSize(t, 170), h = lines.length * size * 0.42;
+    const lines = doc.splitTextToSize(s, 170), h = lines.length * size * 0.42;
     if (y + h > 280) { doc.addPage(); y = 22; }
     doc.text(lines, 20, y); y += h + (o.gap ?? 4);
   };
-  w("Consent to participate in research", { size: 16, bold: true, gap: 6 });
-  w(`Research: ${RESEARCH}`, { bold: true, gap: 2 }); w(`Researcher: ${RESEARCHER}`, { gap: 6 });
-  w(P1); w(P2, { gap: 6 });
-  w(`[x]  ${CS}`, { bold: true, gap: 2 }); w(`[${r.recording ? "x" : "  "}]  ${RECS}`, { gap: 2 });
-  w(`Use of quotes: ${ATTR[r.attribution]}`, { gap: 8 });
-  w("Participant", { size: 12, bold: true, gap: 3 });
-  w(`Name: ${r.fullName}`, { gap: 1.5 }); w(`Email: ${r.email}`, { gap: 1.5 });
-  w(`Role / organisation: ${r.organisation || "-"}`, { gap: 1.5 }); w(`Interview date: ${r.interviewDate || "-"}`, { gap: 6 });
-  w(`Electronic signature: ${r.signature}`, { bold: true, gap: 1.5 });
-  w(`Signed: ${new Date(r.signedAt).toLocaleString("en-GB", { timeZone: "Europe/Helsinki" })} (Helsinki time) · ${r.signedAt}`, { gap: 1.5 });
-  w(`Consent text version: ${r.version} · Reference code: ${r.reference}`, { gap: 8 });
-  w("The participant signed this form electronically by ticking the consent box and typing their full name, which has the same meaning as a handwritten signature. The signed copy is sent to the researcher by email from the participant's own email address. Consent can be withdrawn at any time by emailing the researcher.", { size: 9 });
+  w(t.title, { size: 16, bold: true, gap: 6 });
+  w(`${t.rnL} ${t.rn}`, { bold: true, gap: 2 }); w(`${t.rrL} ${t.rr}`, { gap: 6 });
+  w(t.p1); w(t.p2, { gap: 6 });
+  w(`[x]  ${t.cs}`, { bold: true, gap: 2 }); w(`[${r.recording ? "x" : "  "}]  ${t.rec}`, { gap: 2 });
+  w(`${t.attrL}: ${t["a_" + r.attribution]}`, { gap: 8 });
+  w(t.pdfParticipant, { size: 12, bold: true, gap: 3 });
+  w(`${t.pdfName}: ${r.fullName}`, { gap: 1.5 }); w(`${t.pdfEmail}: ${r.email}`, { gap: 1.5 });
+  w(`${t.pdfOrg}: ${r.organisation || "-"}`, { gap: 1.5 }); w(`${t.pdfDate}: ${r.interviewDate || "-"}`, { gap: 6 });
+  w(`${t.pdfSig}: ${r.signature}`, { bold: true, gap: 1.5 });
+  w(`${t.pdfSigned}: ${new Date(r.signedAt).toLocaleString(t.locale, { timeZone: "Europe/Helsinki" })} (${t.pdfHel}) · ${r.signedAt}`, { gap: 1.5 });
+  w(`${t.verL}: ${r.version} (${r.lang}) · ${t.ref}: ${r.reference}`, { gap: 8 });
+  w(t.pdfFoot, { size: 9 });
   const safe = r.fullName.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "participant";
-  doc.save(`Consent-${safe}-${r.signedAt.slice(0, 10)}.pdf`);
+  doc.save(`${t.file}-${safe}-${r.signedAt.slice(0, 10)}.pdf`);
 }
 
 function render() {
   $("#done").hidden = !saved; $("#f").hidden = !!saved;
   if (!saved) return;
-  $("#d-title").textContent = `Signed by ${saved.fullName}`;
-  $("#d-meta").textContent = `${new Date(saved.signedAt).toLocaleString("en-GB")} · version ${saved.version} · reference code ${saved.reference}`;
-  $("#d-choices").textContent = `Recording: ${saved.recording ? "agreed" : "not agreed"} · Quotes: ${ATTR[saved.attribution]}`;
+  const t = T[lang];
+  $("#d-title").textContent = `${t.signedBy} ${saved.fullName}`;
+  $("#d-meta").textContent = `${new Date(saved.signedAt).toLocaleString(t.locale)} · ${t.version} ${saved.version} (${saved.lang}) · ${t.ref} ${saved.reference}`;
+  $("#d-choices").textContent = `${t.recL}: ${saved.recording ? t.yes : t.no} · ${t.attrL}: ${t["a_" + saved.attribution]}`;
   if (RESEARCHER_EMAIL) {
-    const subj = `Consent – ${saved.fullName} – ${saved.reference}`;
-    const body = `Hi Jason,\n\nI have signed the online consent form for your thesis research (version ${saved.version}, reference ${saved.reference}, signed ${saved.signedAt}). The signed PDF is attached.\n\nBest regards,\n${saved.fullName}`;
-    $("#mail").href = `mailto:${RESEARCHER_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+    const st = T[saved.lang];
+    $("#mail").href = `mailto:${RESEARCHER_EMAIL}?subject=${encodeURIComponent(`${st.mailSubj} – ${saved.fullName} – ${saved.reference}`)}&body=${encodeURIComponent(st.mailBody(saved))}`;
     $("#mail").hidden = false;
   }
 }
@@ -183,14 +221,14 @@ $("#f").addEventListener("submit", async (e) => {
   e.preventDefault(); validate(); if ($("#sign").disabled) return;
   const base = { fullName: $("#name").value.trim(), email: $("#email").value.trim(), organisation: $("#org").value.trim(),
     interviewDate: $("#idate").value, recording: $("#rec").checked, attribution: attrVal(), signature: $("#sig").value.trim(),
-    signedAt: new Date().toISOString(), version: VERSION };
+    signedAt: new Date().toISOString(), version: VERSION, lang };
   saved = { ...base, reference: await fingerprint(content(base)) };
   try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch {}
   render(); pdf(saved);
 });
 $("#dl").addEventListener("click", () => saved && pdf(saved));
 $("#reset").addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch {} saved = null; render(); });
-render();
+setLang(lang);
 </script>
 </body>
 </html>
