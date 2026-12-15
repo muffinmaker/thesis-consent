@@ -49,6 +49,7 @@
 <p><strong data-t="rrL"></strong> <span data-t="rr"></span></p>
 <details><summary data-t="infoT"></summary><div data-h="info"></div></details>
 <details><summary data-t="privT"></summary><div data-h="priv"></div></details>
+<details open><summary data-t="contactT"></summary><div id="contact"></div></details>
 <p data-t="p1"></p>
 <p data-t="p2"></p>
 
@@ -89,9 +90,12 @@
 <script>
 // Bump VERSION whenever any consent wording changes (either language).
 const VERSION = "2026-12-15-v4";
-const RESEARCHER_EMAIL = ""; // set to show the "Open email to Jason" button.
+const RESEARCHER_EMAIL = "jason.selvarajan@aalto.fi";
+const CONTACT_LINES = ["Jason Selvarajan", "Space 21 Co-ordinator", "Jason.selvarajan@aalto.fi", "+358 50 570 8552 · +358 40 216 3939", "Space 21, Aalto University", "Vuorimiehentie 2 A, 02150 Espoo, Finland", "Instagram: @aaltospace21"];
+const CONTACT_HTML = '<p><strong>Jason Selvarajan</strong><br>Space 21 Co-ordinator<br><a href="mailto:Jason.selvarajan@aalto.fi">Jason.selvarajan@aalto.fi</a><br><a href="tel:+358505708552">+358 50 570 8552</a> · <a href="tel:+358402163939">+358 40 216 3939</a><br>Space 21, Aalto University<br>Vuorimiehentie 2 A, 02150 Espoo, Finland<br><a href="https://www.instagram.com/aaltospace21/" target="_blank" rel="noopener">@aaltospace21</a></p>';
 const T = {
 en: {
+  contactT: "Contact", pdfContact: "Researcher contact",
   pick: "Choose your language:", title: "Consent to participate in research",
   intro: "<strong>This is an online consent form.</strong> Read the text below, fill in your details, tick the box and type your full name as your signature. Pressing <em>Sign and download PDF</em> has the same meaning as signing a paper form. You then get a PDF copy to keep. <strong>Please email the PDF to Jason</strong> (reply to his email with the PDF attached). That email is the record of your consent. Nothing you type here is sent to any server. You can come back to this same link later on this device to see your consent and download the PDF again.",
   rnL: "Name of the research:", rn: "Sustainable Adaptive Reuse and Building Circularity in Aalto University Campus to Boost the Creative Sector",
@@ -116,6 +120,7 @@ en: {
   file: "Consent", mailSubj: "Consent", mailBody: (r) => `Hi Jason,\n\nI have signed the online consent form for your thesis research (version ${r.version}, reference ${r.reference}, signed ${r.signedAt}). The signed PDF is attached.\n\nBest regards,\n${r.fullName}`, locale: "en-GB"
 },
 fi: {
+  contactT: "Yhteystiedot", pdfContact: "Tutkijan yhteystiedot",
   pick: "Valitse kieli:", title: "Suostumus tutkimukseen osallistumisesta",
   intro: "<strong>Tämä on sähköinen suostumuslomake.</strong> Lue alla oleva teksti, täytä tietosi, rastita ruutu ja kirjoita koko nimesi allekirjoitukseksi. <em>Allekirjoita ja lataa PDF</em> -painikkeen painaminen vastaa paperilomakkeen allekirjoittamista. Saat PDF-kopion itsellesi. <strong>Lähetä PDF Jasonille sähköpostilla</strong> (vastaa hänen viestiinsä ja liitä PDF mukaan). Tämä sähköposti on suostumuksesi tallenne. Mitään kirjoittamaasi ei lähetetä palvelimelle. Voit palata samaan linkkiin myöhemmin samalla laitteella, nähdä suostumuksesi ja ladata PDF:n uudelleen.",
   rnL: "Tutkimuksen nimi:", rn: "Sustainable Adaptive Reuse and Building Circularity in Aalto University Campus to Boost the Creative Sector",
@@ -152,7 +157,7 @@ function setLang(l) {
   document.querySelectorAll("[data-t]").forEach((e) => { if (e.dataset.t !== "pick") e.textContent = t[e.dataset.t]; });
   document.querySelectorAll("[data-h]").forEach((e) => (e.innerHTML = t[e.dataset.h]));
   document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.lang === l));
-  $("#ver").textContent = VERSION;
+  $("#ver").textContent = VERSION; $("#contact").innerHTML = CONTACT_HTML;
   const u = new URL(location); u.searchParams.set("lang", l); history.replaceState(null, "", u);
   validate(); render();
 }
@@ -198,7 +203,9 @@ function pdf(r) {
   w(`${t.pdfSig}: ${r.signature}`, { bold: true, gap: 1.5 });
   w(`${t.pdfSigned}: ${new Date(r.signedAt).toLocaleString(t.locale, { timeZone: "Europe/Helsinki" })} (${t.pdfHel}) · ${r.signedAt}`, { gap: 1.5 });
   w(`${t.verL}: ${r.version} (${r.lang}) · ${t.ref}: ${r.reference}`, { gap: 8 });
-  w(t.pdfFoot, { size: 9 });
+  w(t.pdfFoot, { size: 9, gap: 6 });
+  w(t.pdfContact, { size: 10, bold: true, gap: 1.5 });
+  w(CONTACT_LINES.join("\n"), { size: 9 });
   const safe = r.fullName.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "participant";
   doc.save(`${t.file}-${safe}-${r.signedAt.slice(0, 10)}.pdf`);
 }
